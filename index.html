@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BUSABA — Bangkok Modern Wardrobe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --rose: #c9356f;
+    --rose-deep: #a72856;
+    --rose-soft: #f7e3ec;
+    --rose-tint: #fdf4f8;
+    --cream: #fbf7f3;
+    --ink: #1a1418;
+    --ink-soft: #5a4a52;
+    --line: #ead7df;
+    --gold: #b08a5b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); color: var(--ink); font-family: "Outfit", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  svg { display: block; }
+  input, textarea, select { font: inherit; }
+
+  /* ===== ANNOUNCEMENT BAR ===== */
+  .announce {
+    background: var(--ink); color: #f3e7ec;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 9px 0; overflow: hidden; white-space: nowrap;
+  }
+  .announce-track {
+    display: inline-flex; gap: 64px;
+    animation: marquee 36s linear infinite;
+  }
+  .announce-track span { white-space: nowrap; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ===== HEADER ===== */
+  header.site {
+    background: var(--cream); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .header-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; padding: 18px 40px; gap: 24px;
+  }
+  nav.primary {
+    display: flex; gap: 28px;
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  nav.primary a { padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+  nav.primary a:hover { color: var(--rose); border-bottom-color: var(--rose); }
+  .brand-mark { display: flex; flex-direction: column; align-items: center; }
+  .brand-mark .wordmark { font-family: "Italiana", serif; font-size: 36px; letter-spacing: 0.32em; padding-left: 0.32em; color: var(--ink); line-height: 1; }
+  .brand-mark .tag { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ink-soft); margin-top: 2px; padding-left: 0.4em; }
+  .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 18px; }
+  .icon-btn { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; transition: background .2s, color .2s; position: relative; }
+  .icon-btn:hover { background: var(--rose-soft); color: var(--rose-deep); }
+  .badge { position: absolute; top: 0; right: 0; transform: translate(25%, -25%); background: var(--rose); color: white; font-size: 9px; font-weight: 600; width: 16px; height: 16px; border-radius: 999px; display: grid; place-items: center; line-height: 1; }
+  .lang { font-size: 12px; letter-spacing: 0.1em; cursor: pointer; }
+  .menu-btn { display: none; }
+
+  /* ===== MOBILE DRAWER ===== */
+  .mobile-drawer {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,20,24,0.5); opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .mobile-drawer.open { opacity: 1; pointer-events: auto; }
+  .mobile-drawer-panel {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    width: min(320px, 85vw); background: var(--cream); padding: 32px 28px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.15);
+    transform: translateX(-100%); transition: transform .3s ease;
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
+  .mobile-drawer.open .mobile-drawer-panel { transform: translateX(0); }
+  .mobile-drawer-panel .close-btn { align-self: flex-end; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; }
+  .mobile-drawer-panel .close-btn:hover { background: var(--rose-soft); color: var(--rose); }
+  .mobile-drawer-panel nav { display: flex; flex-direction: column; margin-top: 24px; }
+  .mobile-drawer-panel nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-family: "Italiana", serif; font-size: 22px; letter-spacing: 0.04em; }
+  .mobile-drawer-panel nav a:hover { color: var(--rose); }
+  .mobile-drawer-panel .extras { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.12em; display: flex; flex-direction: column; gap: 10px; }
+
+  /* ===== CART DRAWER ===== */
+  .cart-drawer {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,20,24,0.5); opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .cart-drawer.open { opacity: 1; pointer-events: auto; }
+  .cart-panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: min(420px, 100vw); background: var(--cream);
+    box-shadow: 0 0 60px rgba(0,0,0,0.15);
+    transform: translateX(100%); transition: transform .3s ease;
+    display: flex; flex-direction: column;
+  }
+  .cart-drawer.open .cart-panel { transform: translateX(0); }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 24px 20px; border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .cart-header h3 { font-family: "Italiana", serif; font-size: 24px; letter-spacing: 0.04em; }
+  .cart-header .count { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .cart-body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 16px; color: var(--ink-soft); text-align: center; }
+  .cart-empty svg { opacity: 0.3; }
+  .cart-empty p { font-size: 14px; }
+  .cart-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .cart-item img { width: 72px; height: 90px; object-fit: cover; border-radius: 2px; background: var(--rose-tint); flex-shrink: 0; }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name { font-family: "Cormorant Garamond", serif; font-size: 16px; line-height: 1.2; }
+  .cart-item-desc { font-size: 11px; color: var(--ink-soft); margin-top: 4px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cart-item-price { font-size: 14px; color: var(--rose-deep); font-weight: 500; margin-top: 6px; }
+  .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .qty-btn { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 999px; display: grid; place-items: center; font-size: 16px; transition: all .2s; flex-shrink: 0; }
+  .qty-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+  .qty-num { font-size: 14px; min-width: 20px; text-align: center; }
+  .cart-item-remove { align-self: flex-start; color: var(--ink-soft); transition: color .2s; padding: 2px; }
+  .cart-item-remove:hover { color: var(--rose); }
+  .cart-footer { padding: 20px 24px 32px; border-top: 1px solid var(--line); flex-shrink: 0; }
+  .cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .cart-subtotal span { font-size: 13px; color: var(--ink-soft); }
+  .cart-subtotal strong { font-size: 20px; font-family: "Cormorant Garamond", serif; }
+  .cart-note { font-size: 11px; color: var(--ink-soft); margin-bottom: 16px; }
+  .btn-checkout { width: 100%; padding: 16px; background: var(--ink); color: var(--cream); border-radius: 999px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; transition: background .2s; }
+  .btn-checkout:hover { background: var(--rose); }
+  .btn-continue { width: 100%; padding: 12px; color: var(--ink-soft); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 8px; transition: color .2s; }
+  .btn-continue:hover { color: var(--rose); }
+
+  /* ===== TOAST ===== */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); z-index: 300; background: var(--ink); color: var(--cream); padding: 12px 22px; border-radius: 999px; font-size: 13px; letter-spacing: 0.08em; opacity: 0; transition: all .35s ease; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== PRODUCT ADMIN MODAL ===== */
+  .admin-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 100;
+    width: 52px; height: 52px; border-radius: 999px;
+    background: var(--rose); color: white;
+    box-shadow: 0 4px 16px rgba(201,53,111,0.4);
+    display: grid; place-items: center;
+    transition: transform .2s, background .2s;
+  }
+  .admin-btn:hover { transform: scale(1.08); background: var(--rose-deep); }
+  .admin-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(26,20,24,0.6); display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .admin-overlay.open { display: flex; }
+  .admin-modal {
+    background: var(--cream); border-radius: 8px;
+    width: 100%; max-width: 520px;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .admin-modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 28px 20px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: var(--cream); z-index: 1;
+  }
+  .admin-modal-head h3 { font-family: "Italiana", serif; font-size: 22px; }
+  .admin-modal-body { padding: 24px 28px 28px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; font-weight: 500; }
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 4px;
+    font-size: 14px; background: white; color: var(--ink);
+    transition: border-color .2s; outline: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--rose); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn-save { width: 100%; padding: 14px; background: var(--rose); color: white; border-radius: 999px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; transition: background .2s; margin-top: 8px; }
+  .btn-save:hover { background: var(--rose-deep); }
+  .admin-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+  .admin-tab { padding: 10px 20px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid transparent; transition: all .2s; cursor: pointer; }
+  .admin-tab.active { color: var(--rose); border-bottom-color: var(--rose); }
+  .product-list-admin { display: flex; flex-direction: column; gap: 10px; }
+  .admin-product-item { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: white; }
+  .admin-product-item img { width: 48px; height: 60px; object-fit: cover; border-radius: 2px; background: var(--rose-tint); flex-shrink: 0; }
+  .admin-product-item .info { flex: 1; min-width: 0; }
+  .admin-product-item .info .name { font-size: 13px; font-weight: 500; }
+  .admin-product-item .info .price { font-size: 12px; color: var(--rose-deep); }
+  .admin-product-item .del-btn { color: var(--ink-soft); transition: color .2s; padding: 4px; flex-shrink: 0; }
+  .admin-product-item .del-btn:hover { color: var(--rose); }
+
+  /* ===== HERO ===== */
+  .hero { max-width: 1440px; margin: 0 auto; padding: 48px 40px 32px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: stretch; min-height: 620px; }
+  .hero-copy { background: var(--rose-tint); border-radius: 4px; padding: 64px 56px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .hero-copy::before { content: ""; position: absolute; inset: auto -80px -120px auto; width: 360px; height: 360px; background: radial-gradient(circle, rgba(201,53,111,0.12), transparent 60%); pointer-events: none; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--rose-deep); display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--rose-deep); flex-shrink: 0; }
+  .hero-title { font-family: "Italiana", serif; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; margin: 24px 0; letter-spacing: 0.02em; }
+  .hero-title em { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; color: var(--rose); }
+  .hero-sub { font-size: 15px; color: var(--ink-soft); line-height: 1.6; max-width: 440px; margin-bottom: 36px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 14px 28px; border-radius: 999px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; transition: transform .2s, background .2s, color .2s, border-color .2s; display: inline-flex; align-items: center; gap: 10px; font-family: "Outfit", sans-serif; font-weight: 500; }
+  .btn-primary { background: var(--ink); color: var(--cream); }
+  .btn-primary:hover { background: var(--rose); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+  .hero-meta { display: flex; gap: 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(26,20,24,0.12); }
+  .hero-meta div { font-size: 12px; color: var(--ink-soft); }
+  .hero-meta strong { display: block; font-size: 22px; color: var(--ink); font-family: "Cormorant Garamond", serif; font-weight: 500; }
+  .hero-visual { position: relative; border-radius: 4px; overflow: hidden; background: #ede8e2; }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 8s ease; }
+  .hero-visual:hover img { transform: scale(1.04); }
+  .hero-tag { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,0.92); padding: 10px 18px; border-radius: 999px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; backdrop-filter: blur(6px); color: var(--rose); font-weight: 500; }
+  .hero-card { position: absolute; bottom: 24px; left: 24px; background: rgba(255,255,255,0.96); padding: 18px 22px; border-radius: 4px; backdrop-filter: blur(8px); max-width: 260px; box-shadow: 0 10px 30px rgba(26,20,24,0.08); }
+  .hero-card .name { font-family: "Cormorant Garamond", serif; font-size: 20px; }
+  .hero-card .price { font-size: 13px; color: var(--rose-deep); margin-top: 2px; letter-spacing: 0.1em; }
+  .hero-card .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .hero-card .swatches { display: flex; gap: 6px; }
+  .hero-card .swatches i { width: 14px; height: 14px; border-radius: 999px; display: inline-block; border: 1px solid rgba(0,0,0,0.1); }
+  .hero-card .quick { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+  .hero-card .quick:hover { color: var(--rose); border-color: var(--rose); }
+
+  /* ===== TICKER ===== */
+  .ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--cream); padding: 22px 0; margin-top: 16px; }
+  .ticker-track { display: inline-flex; gap: 56px; white-space: nowrap; animation: slide 36s linear infinite; font-family: "Italiana", serif; font-size: 32px; color: var(--ink); }
+  .ticker-track span { display: inline-flex; align-items: center; gap: 56px; }
+  .ticker-track .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--rose); display: inline-block; flex-shrink: 0; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ===== SECTION ===== */
+  .section { max-width: 1440px; margin: 0 auto; padding: 80px 40px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; gap: 32px; flex-wrap: wrap; }
+  .section-head h2 { font-family: "Italiana", serif; font-size: clamp(36px, 4.5vw, 56px); line-height: 1; letter-spacing: 0.02em; }
+  .section-head h2 em { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--rose); font-weight: 400; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--rose-deep); display: block; margin-bottom: 12px; }
+  .section-head p { color: var(--ink-soft); font-size: 14px; max-width: 380px; }
+  .seeall { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color .2s, border-color .2s; white-space: nowrap; }
+  .seeall:hover { color: var(--rose); border-color: var(--rose); }
+
+  /* ===== CATEGORIES ===== */
+  .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .cat { position: relative; aspect-ratio: 3/4; border-radius: 4px; overflow: hidden; background: #eee; cursor: pointer; display: block; }
+  .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .cat:hover img { transform: scale(1.06); }
+  .cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(26,20,24,0.55) 100%); }
+  .cat .label { position: absolute; left: 18px; right: 18px; bottom: 16px; color: white; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
+  .cat .label .name { font-family: "Italiana", serif; font-size: 22px; letter-spacing: 0.06em; }
+  .cat .label .count { font-size: 11px; letter-spacing: 0.18em; opacity: 0.9; }
+  .cat .arrow { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,0.9); display: grid; place-items: center; z-index: 2; transform: rotate(-45deg); transition: transform .3s, background .3s, color .3s; }
+  .cat:hover .arrow { transform: rotate(0); background: var(--rose); color: white; }
+
+  /* ===== FILTER CHIPS ===== */
+  .filter-bar { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .chip { padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; transition: all .2s; cursor: pointer; font-family: "Outfit", sans-serif; }
+  .chip:hover { border-color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  /* ===== PRODUCT GRID ===== */
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 20px; }
+  .product { position: relative; }
+  .product-media { position: relative; aspect-ratio: 3/4; overflow: hidden; border-radius: 4px; background: var(--rose-tint); margin-bottom: 14px; }
+  .product-media img { width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+  .product-media .alt { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+  .product:hover .product-media .alt { opacity: 1; }
+  .product-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+  .pb { background: white; color: var(--ink); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px; font-family: "Outfit", sans-serif; }
+  .pb.new { background: var(--ink); color: var(--cream); }
+  .pb.sale { background: var(--rose); color: white; }
+  .wishlist { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; background: rgba(255,255,255,0.92); border-radius: 999px; display: grid; place-items: center; backdrop-filter: blur(4px); transition: background .2s, color .2s; }
+  .wishlist:hover { background: var(--rose); color: white; }
+  .quick-add { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 2; background: var(--ink); color: var(--cream); padding: 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; transform: translateY(120%); transition: transform .35s ease; font-family: "Outfit", sans-serif; }
+  .product:hover .quick-add { transform: translateY(0); }
+  .product-name { font-family: "Cormorant Garamond", serif; font-size: 19px; line-height: 1.2; }
+  .product-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .product-price { font-size: 14px; letter-spacing: 0.04em; }
+  .product-price del { color: var(--ink-soft); margin-right: 6px; font-weight: 300; }
+  .product-price ins { color: var(--rose-deep); text-decoration: none; font-weight: 500; }
+  .product-swatches { display: flex; gap: 5px; }
+  .product-swatches i { width: 12px; height: 12px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.12); display: inline-block; }
+
+  /* ===== EDITORIAL ===== */
+  .editorial { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--rose-tint); border-radius: 4px; overflow: hidden; }
+  .editorial-img { aspect-ratio: 4/5; overflow: hidden; }
+  .editorial-img img { width: 100%; height: 100%; object-fit: cover; }
+  .editorial-copy { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .editorial-copy h3 { font-family: "Italiana", serif; font-size: clamp(40px, 5vw, 72px); line-height: 1; margin: 16px 0 24px; letter-spacing: 0.02em; }
+  .editorial-copy h3 em { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--rose); font-weight: 400; }
+  .editorial-copy p { font-size: 15px; line-height: 1.7; color: var(--ink-soft); max-width: 420px; margin-bottom: 32px; }
+  .quote-mark { font-family: "Cormorant Garamond", serif; font-size: 180px; line-height: 0.6; color: var(--rose); position: absolute; top: 56px; right: 56px; opacity: 0.3; pointer-events: none; }
+
+  /* ===== LOOKBOOK ===== */
+  .lookbook { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px; height: 540px; }
+  .look { position: relative; overflow: hidden; border-radius: 4px; background: #eee; cursor: pointer; display: block; }
+  .look img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .look:hover img { transform: scale(1.05); }
+  .look::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.45), transparent 60%); }
+  .look .cap { position: absolute; bottom: 24px; left: 24px; right: 24px; color: white; z-index: 2; }
+  .look .cap .num { font-size: 11px; letter-spacing: 0.32em; opacity: 0.85; text-transform: uppercase; }
+  .look .cap .ttl { font-family: "Italiana", serif; font-size: 26px; margin-top: 4px; }
+
+  /* ===== VALUES ===== */
+  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); }
+  .value { background: var(--cream); padding: 36px 28px; text-align: center; }
+  .value .icon { width: 44px; height: 44px; margin: 0 auto 16px; display: grid; place-items: center; color: var(--rose); }
+  .value h4 { font-family: "Cormorant Garamond", serif; font-size: 20px; margin-bottom: 6px; font-weight: 500; }
+  .value p { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; line-height: 1.5; }
+
+  /* ===== INSTAGRAM ===== */
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .insta { aspect-ratio: 1; overflow: hidden; position: relative; cursor: pointer; display: block; }
+  .insta img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .insta:hover img { transform: scale(1.1); }
+  .insta::after { content: ""; position: absolute; inset: 0; background: rgba(201,53,111,0); transition: background .3s; }
+  .insta:hover::after { background: rgba(201,53,111,0.25); }
+  .insta .ig-icon { position: absolute; inset: 0; display: grid; place-items: center; color: white; opacity: 0; transition: opacity .3s; z-index: 2; }
+  .insta:hover .ig-icon { opacity: 1; }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter { background: var(--ink); color: var(--cream); padding: 96px 40px; text-align: center; position: relative; overflow: hidden; }
+  .newsletter::before, .newsletter::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 999px; background: radial-gradient(circle, rgba(201,53,111,0.35), transparent 70%); pointer-events: none; }
+  .newsletter::before { top: -120px; left: -120px; }
+  .newsletter::after { bottom: -120px; right: -120px; }
+  .newsletter-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 2; }
+  .newsletter .eyebrow { color: var(--rose-soft); }
+  .newsletter h2 { font-family: "Italiana", serif; font-size: clamp(44px, 5.5vw, 72px); line-height: 1; margin: 16px 0; }
+  .newsletter h2 em { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--rose); font-weight: 400; }
+  .newsletter p { color: rgba(251,247,243,0.7); font-size: 14px; margin-bottom: 32px; }
+  .news-form { display: flex; background: white; border-radius: 999px; padding: 6px; max-width: 480px; margin: 0 auto; }
+  .news-form input { flex: 1; border: 0; padding: 14px 22px; font: inherit; color: var(--ink); background: transparent; outline: none; font-size: 14px; font-family: "Outfit", sans-serif; min-width: 0; }
+  .news-form button { background: var(--rose); color: white; padding: 0 28px; border-radius: 999px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; transition: background .2s; cursor: pointer; font-family: "Outfit", sans-serif; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+  .news-form button:hover { background: var(--rose-deep); }
+  .news-success { font-size: 15px; color: var(--rose-soft); margin-top: 16px; display: none; }
+
+  /* ===== FOOTER ===== */
+  footer.site { background: var(--cream); padding: 80px 40px 32px; }
+  .footer-grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .footer-grid h5 { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink); margin-bottom: 18px; font-weight: 500; }
+  .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-grid a { font-size: 14px; color: var(--ink-soft); transition: color .2s; }
+  .footer-grid a:hover { color: var(--rose); }
+  .foot-brand .wordmark { font-family: "Italiana", serif; font-size: 32px; letter-spacing: 0.32em; padding-left: 0.32em; line-height: 1; }
+  .foot-brand p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin-top: 18px; max-width: 320px; }
+  .foot-brand .socials { display: flex; gap: 10px; margin-top: 22px; }
+  .foot-brand .socials a { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; transition: all .2s; }
+  .foot-brand .socials a:hover { background: var(--rose); color: white; border-color: var(--rose); }
+  .footer-bottom { max-width: 1440px; margin: 32px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
+  .footer-bottom .pay { display: flex; gap: 8px; }
+  .footer-bottom .pay span { border: 1px solid var(--line); padding: 4px 8px; border-radius: 4px; font-size: 10px; letter-spacing: 0.16em; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .header-inner { padding: 16px 24px; gap: 12px; }
+    nav.primary { gap: 18px; font-size: 12px; }
+    .hero { padding: 32px 24px 24px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 20px; min-height: auto; }
+    .hero-copy { padding: 48px 36px; }
+    .hero-visual { aspect-ratio: 4/5; }
+    .section { padding: 56px 24px; }
+    .cats { grid-template-columns: repeat(3, 1fr); }
+    .products { grid-template-columns: repeat(3, 1fr); }
+    .editorial { grid-template-columns: 1fr; }
+    .editorial-copy { padding: 56px 36px; }
+    .lookbook { grid-template-columns: 1fr 1fr; height: auto; }
+    .look { aspect-ratio: 3/4; }
+    .look:nth-child(3) { grid-column: span 2; aspect-ratio: 16/9; }
+    .values { grid-template-columns: repeat(2, 1fr); }
+    .insta-grid { grid-template-columns: repeat(4, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+    .foot-brand { grid-column: span 3; }
+  }
+
+  @media (max-width: 768px) {
+    /* Announcement */
+    .announce { font-size: 11px; letter-spacing: 0.12em; }
+
+    /* Header */
+    .header-inner { grid-template-columns: auto 1fr auto; padding: 12px 16px; gap: 0; }
+    nav.primary { display: none; }
+    .menu-btn { display: inline-flex !important; }
+    .brand-mark { padding: 0 12px; }
+    .brand-mark .wordmark { font-size: 22px; letter-spacing: 0.24em; padding-left: 0.24em; }
+    .brand-mark .tag { font-size: 9px; letter-spacing: 0.3em; }
+    .header-actions { gap: 2px; }
+    .header-actions .lang { display: none; }
+    .icon-btn { width: 36px; height: 36px; }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* Hero */
+    .hero { padding: 16px 16px 0; }
+    .hero-grid { gap: 12px; }
+    .hero-copy { padding: 28px 20px 24px; border-radius: 8px; }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 0.24em; gap: 8px; }
+    .hero-eyebrow::before { width: 16px; }
+    .hero-title { font-size: 38px; line-height: 0.95; margin: 14px 0; }
+    .hero-sub { font-size: 13px; line-height: 1.55; margin-bottom: 20px; }
+    .hero-ctas { flex-direction: column; gap: 8px; }
+    .hero-ctas .btn { justify-content: center; width: 100%; padding: 13px 20px; }
+    .hero-meta { gap: 0; margin-top: 20px; padding-top: 16px; justify-content: space-between; }
+    .hero-meta div { font-size: 11px; flex: 1; text-align: center; }
+    .hero-meta div:not(:last-child) { border-right: 1px solid rgba(26,20,24,0.1); padding-right: 8px; margin-right: 8px; }
+    .hero-meta strong { font-size: 17px; }
+    .hero-visual { aspect-ratio: 3/4; border-radius: 8px; margin: 0 -0px; }
+    .hero-tag { top: 12px; right: 12px; padding: 7px 12px; font-size: 9px; }
+    .hero-card { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 12px 14px; }
+    .hero-card .name { font-size: 15px; }
+    .hero-card .price { font-size: 12px; }
+
+    /* Ticker */
+    .ticker { padding: 14px 0; margin-top: 12px; }
+    .ticker-track { font-size: 20px; gap: 32px; }
+    .ticker-track span { gap: 32px; }
+
+    /* Section */
+    .section { padding: 40px 16px; }
+    .section-head { margin-bottom: 20px; gap: 12px; flex-direction: column; align-items: flex-start; }
+    .section-head h2 { font-size: 32px; }
+    .section-head p { display: none; }
+    .eyebrow { font-size: 10px; letter-spacing: 0.26em; margin-bottom: 8px; }
+    .section-head .seeall { align-self: flex-start; }
+
+    /* Categories */
+    .cats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cat .label .name { font-size: 16px; }
+    .cat .label .count { font-size: 9px; }
+    .cat .arrow { width: 28px; height: 28px; top: 10px; right: 10px; }
+
+    /* Filter */
+    .filter-bar { gap: 6px; margin-bottom: 16px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .chip { padding: 7px 14px; font-size: 10px; letter-spacing: 0.12em; white-space: nowrap; flex-shrink: 0; }
+
+    /* Products */
+    .products { grid-template-columns: repeat(2, 1fr); gap: 16px 8px; }
+    .product-name { font-size: 14px; }
+    .product-price { font-size: 13px; }
+    .product-swatches i { width: 10px; height: 10px; }
+    .quick-add { transform: translateY(0); padding: 10px 8px; font-size: 9px; letter-spacing: 0.14em; bottom: 8px; left: 8px; right: 8px; }
+    .pb { font-size: 8px; padding: 4px 7px; }
+    .wishlist { width: 28px; height: 28px; top: 8px; right: 8px; }
+    .wishlist svg { width: 13px; height: 13px; }
+
+    /* Editorial */
+    .editorial { border-radius: 8px; }
+    .editorial-img { aspect-ratio: 4/3; }
+    .editorial-copy { padding: 32px 20px; }
+    .editorial-copy h3 { font-size: 30px; margin: 10px 0 14px; }
+    .editorial-copy p { font-size: 13px; margin-bottom: 20px; line-height: 1.6; }
+    .quote-mark { font-size: 80px; top: 16px; right: 16px; }
+
+    /* Lookbook */
+    .lookbook { grid-template-columns: 1fr; gap: 8px; height: auto; }
+    .look { aspect-ratio: 3/4 !important; grid-column: auto !important; border-radius: 8px; }
+    .look .cap { left: 16px; right: 16px; bottom: 16px; }
+    .look .cap .ttl { font-size: 20px; }
+
+    /* Values */
+    .values { grid-template-columns: repeat(2, 1fr); }
+    .value { padding: 24px 14px; }
+    .value .icon { width: 36px; height: 36px; margin-bottom: 12px; }
+    .value h4 { font-size: 15px; margin-bottom: 4px; }
+    .value p { font-size: 11px; }
+
+    /* Instagram */
+    .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+    /* Newsletter */
+    .newsletter { padding: 56px 20px; }
+    .newsletter h2 { font-size: 36px; }
+    .newsletter p { font-size: 13px; margin-bottom: 20px; }
+    .news-form { flex-direction: column; background: transparent; padding: 0; gap: 8px; max-width: 100%; }
+    .news-form input { background: white; border-radius: 999px; padding: 13px 20px; font-size: 14px; }
+    .news-form button { padding: 13px 28px; }
+
+    /* Footer */
+    footer.site { padding: 48px 16px 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 28px; }
+    .foot-brand { grid-column: span 2; }
+    .foot-brand .wordmark { font-size: 24px; }
+    .foot-brand p { font-size: 12px; }
+    .footer-bottom { font-size: 11px; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; }
+    .footer-bottom .pay { flex-wrap: wrap; }
+
+    /* Cart drawer */
+    .cart-panel { width: 100vw; }
+    .cart-header { padding: 20px 20px 16px; }
+    .cart-body { padding: 12px 20px; }
+    .cart-footer { padding: 16px 20px 28px; }
+
+    /* Admin */
+    .admin-btn { bottom: 16px; right: 16px; width: 46px; height: 46px; }
+  }
+
+  @media (max-width: 420px) {
+    .hero-title { font-size: 32px; }
+    .section-head h2 { font-size: 28px; }
+    .editorial-copy h3 { font-size: 26px; }
+    .newsletter h2 { font-size: 30px; }
+    .hero-meta strong { font-size: 15px; }
+    .cats { gap: 6px; }
+    .products { gap: 12px 6px; }
+  }
+
+  /* ===== VARIANT PICKER ===== */
+  .var-overlay {
+    position: fixed; inset: 0; background: rgba(26,20,24,0.45); z-index: 500;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .var-overlay.open { opacity: 1; pointer-events: all; }
+  .var-sheet {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--cream);
+    border-radius: 20px 20px 0 0; padding: 28px 24px 40px; z-index: 501;
+    transform: translateY(100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
+    max-height: 85vh; overflow-y: auto;
+  }
+  .var-overlay.open .var-sheet { transform: translateY(0); }
+  .var-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .var-sheet-head h4 { font-family: "Cormorant Garamond", serif; font-size: 22px; font-style: italic; line-height: 1.2; }
+  .var-sheet-head .price { font-size: 16px; font-weight: 600; color: var(--rose); margin-top: 4px; }
+  .var-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; flex-shrink: 0; }
+  .var-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; margin-top: 18px; }
+  .var-label span { color: var(--ink); font-weight: 600; }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch-btn {
+    width: 32px; height: 32px; border-radius: 999px; border: 2px solid transparent;
+    cursor: pointer; transition: transform .15s, border-color .15s;
+    position: relative;
+  }
+  .swatch-btn:hover { transform: scale(1.12); }
+  .swatch-btn.active { border-color: var(--rose); box-shadow: 0 0 0 2px white inset; }
+  .size-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .size-btn {
+    padding: 7px 16px; border: 1px solid var(--line); border-radius: 4px;
+    font-size: 12px; letter-spacing: 0.08em; cursor: pointer; transition: all .15s;
+    background: white; color: var(--ink);
+  }
+  .size-btn:hover { border-color: var(--ink); }
+  .size-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .size-btn.out { opacity: 0.35; pointer-events: none; text-decoration: line-through; }
+  .var-confirm {
+    margin-top: 24px; width: 100%; padding: 14px; background: var(--ink); color: white;
+    border-radius: 999px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: "Outfit", sans-serif; font-weight: 500; transition: background .2s;
+  }
+  .var-confirm:hover { background: var(--rose); }
+  .var-confirm:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* cart-item variant badge */
+  .cart-var { font-size: 10px; color: var(--ink-soft); margin-top: 3px; display: flex; gap: 6px; align-items: center; }
+  .cart-var .cv-dot { width: 10px; height: 10px; border-radius: 999px; border: 1px solid rgba(0,0,0,.12); flex-shrink: 0; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- 00 — ANNOUNCEMENT BAR -->
+<div class="announce" aria-label="Announcements">
+  <div class="announce-track">
+    <span>✦ Free shipping on orders over ฿1,500</span>
+    <span>✦ New arrivals every Friday</span>
+    <span>✦ Visit our Ekkamai flagship</span>
+    <span>✦ COD available across Thailand</span>
+    <span>✦ Free shipping on orders over ฿1,500</span>
+    <span>✦ New arrivals every Friday</span>
+    <span>✦ Visit our Ekkamai flagship</span>
+    <span>✦ COD available across Thailand</span>
+  </div>
+</div>
+
+<!-- 01 — HEADER -->
+<header class="site">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" aria-label="Open menu" id="menuBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <nav class="primary" aria-label="Main navigation">
+      <a href="#new">New In</a>
+      <a href="#shop">Shop</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#" class="brand-mark" aria-label="BUSABA home">
+      <span class="wordmark">BUSABA</span>
+      <span class="tag">Bangkok</span>
+    </a>
+    <div class="header-actions">
+      <span class="lang">EN / TH</span>
+      <button class="icon-btn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart" style="position:relative">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cartBadge" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-panel">
+    <button class="close-btn icon-btn" id="drawerClose" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <nav>
+      <a href="#new">New In</a>
+      <a href="#shop">Shop</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="extras">
+      <span>EN / TH</span>
+      <span>📍 Ekkamai 12, Bangkok</span>
+      <span>✉ hello@busaba.bkk</span>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <div>
+        <h3>ตะกร้าสินค้า</h3>
+        <div class="count" id="cartCountLabel">0 รายการ</div>
+      </div>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <p>ยังไม่มีสินค้าในตะกร้า</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>รวมทั้งหมด</span>
+        <strong id="cartTotal">฿0</strong>
+      </div>
+      <p class="cart-note">ฟรีค่าจัดส่งเมื่อซื้อครบ ฿1,500</p>
+      <button class="btn-checkout">ชำระเงิน →</button>
+      <button class="btn-continue" id="continueShopping">ช้อปต่อ</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- 02 — HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div>
+        <span class="hero-eyebrow">Spring / Summer 2026</span>
+        <h1 class="hero-title">Soft <em>edges,</em><br>quiet <em>strength.</em></h1>
+        <p class="hero-sub">A wardrobe of considered staples — minimal silhouettes, modern tailoring, and the easy attitude of Bangkok afternoons. Made for women who dress for themselves.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#new">Shop the Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#lookbook">View Lookbook</a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div><strong>120+</strong>New pieces</div>
+        <div><strong>Free</strong>Shipping ฿1,500+</div>
+        <div><strong>Made</strong>in Thailand</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="hero-tag">New ✦ Featured</span>
+      <img src="design/assets/products/tank-pants-2.png" alt="Lin Sleeveless Top" />
+      <div class="hero-card">
+        <div class="name">Lin Sleeveless Top</div>
+        <div class="price">฿590 · in 4 colors</div>
+        <div class="row">
+          <div class="swatches"><i style="background:#ffffff"></i><i style="background:#1a1418"></i><i style="background:#c9a896"></i><i style="background:#7a8a78"></i></div>
+          <a href="#" class="quick">Quick view →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>BUSABA <span class="dot"></span> Bangkok Modern <span class="dot"></span> Made in Thailand <span class="dot"></span> Since 2020 <span class="dot"></span> Soft Edges <span class="dot"></span> Quiet Strength <span class="dot"></span></span>
+    <span>BUSABA <span class="dot"></span> Bangkok Modern <span class="dot"></span> Made in Thailand <span class="dot"></span> Since 2020 <span class="dot"></span> Soft Edges <span class="dot"></span> Quiet Strength <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- 04 — CATEGORIES -->
+<section class="section" id="shop">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">— Explore</span>
+      <h2>Shop by <em>category</em></h2>
+      <p style="margin-top:10px">Five quiet workhorses your closet keeps coming back to.</p>
+    </div>
+    <a href="#" class="seeall">View all →</a>
+  </div>
+  <div class="cats">
+    <a class="cat" href="#"><img src="design/assets/products/cap-tee-3.jpg" alt="Tops" loading="lazy" /><div class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="label"><span class="name">Tops</span><span class="count">42</span></div></a>
+    <a class="cat" href="#"><img src="design/assets/products/wide-pants-1.jpg" alt="Pants" loading="lazy" /><div class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="label"><span class="name">Pants</span><span class="count">28</span></div></a>
+    <a class="cat" href="#"><img src="design/assets/products/mini-skirt-3.jpg" alt="Skirts" loading="lazy" /><div class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="label"><span class="name">Skirts</span><span class="count">19</span></div></a>
+    <a class="cat" href="#"><img src="design/assets/products/heart-jeans.jpg" alt="Denim" loading="lazy" /><div class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="label"><span class="name">Denim</span><span class="count">14</span></div></a>
+    <a class="cat" href="#"><img src="design/assets/products/plaid-shorts.jpg" alt="Shorts" loading="lazy" /><div class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="label"><span class="name">Shorts</span><span class="count">11</span></div></a>
+  </div>
+</section>
+
+<!-- 05 — NEW ARRIVALS -->
+<section class="section" id="new" style="padding-top:0">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">— Just in</span>
+      <h2>New <em>arrivals</em></h2>
+    </div>
+    <a href="#" class="seeall">Shop all →</a>
+  </div>
+  <div class="filter-bar">
+    <button class="chip active">All</button>
+    <button class="chip">Tops</button>
+    <button class="chip">Bottoms</button>
+    <button class="chip">Sets</button>
+    <button class="chip">Bestsellers</button>
+    <button class="chip">Under ฿500</button>
+  </div>
+  <div class="products" id="productsGrid"></div>
+</section>
+
+<!-- 06 — EDITORIAL -->
+<section class="section" style="padding-top:0">
+  <div class="editorial">
+    <div class="editorial-img"><img src="design/assets/products/tank-pants-1.png" alt="Editorial" loading="lazy" /></div>
+    <div class="editorial-copy">
+      <span class="quote-mark">"</span>
+      <span class="eyebrow">— The story</span>
+      <h3>Bangkok <em>poise,</em><br>made for everyday.</h3>
+      <p>BUSABA began in a small atelier off Ekkamai, with one idea — that the most powerful clothes are the ones that disappear into the wearer. We design slow, in small runs, with fabrics chosen for the way they move with you.</p>
+      <a class="btn btn-primary" href="#about">Read our story <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 — LOOKBOOK -->
+<section class="section" id="lookbook" style="padding-top:0">
+  <div class="section-head">
+    <div><span class="eyebrow">— S/S 2026</span><h2>The <em>lookbook</em></h2></div>
+    <a href="#" class="seeall">View full →</a>
+  </div>
+  <div class="lookbook">
+    <a class="look" href="#"><img src="design/assets/products/wide-pants-3.jpg" alt="Chapter 01" loading="lazy" /><div class="cap"><div class="num">Chapter 01</div><div class="ttl">Soft Linen</div></div></a>
+    <a class="look" href="#"><img src="design/assets/products/tank-pants-4.png" alt="Chapter 02" loading="lazy" /><div class="cap"><div class="num">Chapter 02</div><div class="ttl">Quiet Tailoring</div></div></a>
+    <a class="look" href="#"><img src="design/assets/products/cap-tee-7.jpg" alt="Chapter 03" loading="lazy" /><div class="cap"><div class="num">Chapter 03</div><div class="ttl">Sunday Walk</div></div></a>
+  </div>
+</section>
+
+<!-- 08 — VALUES -->
+<section id="about">
+  <div class="values">
+    <div class="value"><div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 16l2 16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l2-16"/><path d="M6 16h28M16 16a4 4 0 0 1 8 0"/></svg></div><h4>Considered design</h4><p>Drawn slowly, refined endlessly.</p></div>
+    <div class="value"><div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 6 8 12v8c0 7 5 12 12 14 7-2 12-7 12-14v-8L20 6Z"/><path d="m15 20 4 4 7-8"/></svg></div><h4>Made in Thailand</h4><p>Sewn by partner ateliers in Bangkok and Lamphun.</p></div>
+    <div class="value"><div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 6c-8 6-8 14 0 28 8-14 8-22 0-28Z"/><circle cx="20" cy="18" r="3"/></svg></div><h4>Natural fibres</h4><p>Linen, cotton, Tencel — never plastic.</p></div>
+    <div class="value"><div class="icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 28a8 8 0 0 1 12 0"/><path d="M10 22a14 14 0 0 1 20 0"/><path d="M6 16a20 20 0 0 1 28 0"/><circle cx="20" cy="32" r="1.5" fill="currentColor"/></svg></div><h4>Lifetime mending</h4><p>Bring it back, we'll repair it.</p></div>
+  </div>
+</section>
+
+<!-- 09 — INSTAGRAM -->
+<section class="section">
+  <div class="section-head">
+    <div><span class="eyebrow">— @busaba.bkk</span><h2>Follow <em>along</em></h2></div>
+    <a href="#" class="seeall">Follow on Instagram →</a>
+  </div>
+  <div class="insta-grid">
+    <a class="insta" href="#"><img src="design/assets/products/cap-tee-9.jpg" alt="" loading="lazy" /><div class="ig-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></div></a>
+    <a class="insta" href="#"><img src="design/assets/products/mini-skirt-5.jpg" alt="" loading="lazy" /><div class="ig-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></div></a>
+    <a class="insta" href="#"><img src="design/assets/products/cap-tee-2.jpg" alt="" loading="lazy" /><div class="ig-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></div></a>
+    <a class="insta" href="#"><img src="design/assets/products/wide-pants-5.jpg" alt="" loading="lazy" /><div class="ig-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></div></a>
+    <a class="insta" href="#"><img src="design/assets/products/tank-pants-5.png" alt="" loading="lazy" /><div class="ig-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></div></a>
+    <a class="insta" href="#"><img src="design/assets/products/mini-skirt-7.jpg" alt="" loading="lazy" /><div class="ig-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></div></a>
+  </div>
+</section>
+
+<!-- 10 — NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <span class="eyebrow">— Letters from BUSABA</span>
+    <h2>Quiet <em>notes.</em> No noise.</h2>
+    <p>First looks, atelier stories, and the occasional poem. One letter a month.</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" placeholder="Your email address" required aria-label="Email address" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="news-success" id="newsSuccess">✓ You're in. First letter arrives Friday.</p>
+  </div>
+</section>
+
+<!-- 11 — FOOTER -->
+<footer class="site">
+  <div class="footer-grid">
+    <div class="foot-brand">
+      <div class="wordmark">BUSABA</div>
+      <p>Bangkok modern wardrobe. Considered staples, made in small runs from natural fabrics. Ekkamai 12, Bangkok 10110.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/Busaba.bkk" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/Busaba.bkk" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://line.me/R/ti/p/@busaba.bkk" target="_blank" rel="noopener" aria-label="LINE"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.92 2 10.74c0 3.16 1.97 5.93 4.96 7.54-.13.49-.85 3.17-.88 3.36 0 0-.01.09.04.13s.13.02.13.02c.17-.02 3.93-2.58 4.56-3.01.4.05.8.08 1.19.08 5.52 0 10-3.92 10-8.74C22 5.92 17.52 2 12 2Z"/></svg></a>
+      </div>
+    </div>
+    <div><h5>Shop</h5><ul><li><a href="#new">New In</a></li><li><a href="#">Tops</a></li><li><a href="#">Pants &amp; Skirts</a></li><li><a href="#">Denim</a></li><li><a href="#">Sale</a></li></ul></div>
+    <div><h5>Help</h5><ul><li><a href="#">Size Guide</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Care Guide</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="#">Our Story</a></li><li><a href="#">Atelier</a></li><li><a href="#">Press</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h5>Visit</h5><ul><li><a href="#">Ekkamai Flagship</a></li><li><a href="#">Siam Paragon</a></li><li><a href="#">EmSphere</a></li><li><a href="#">Phuket — soon</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BUSABA Co. Ltd.</span>
+    <div class="pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PROMPTPAY</span><span>COD</span></div>
+    <span>Privacy · Terms · Cookies</span>
+  </div>
+</footer>
+
+<!-- PRODUCT ADMIN BUTTON -->
+<button class="admin-btn" id="adminBtn" aria-label="Manage products" title="จัดการสินค้า">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<!-- PRODUCT ADMIN MODAL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-modal">
+    <div class="admin-modal-head">
+      <h3>จัดการสินค้า</h3>
+      <button class="icon-btn" id="adminClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="add">เพิ่มสินค้าใหม่</button>
+        <button class="admin-tab" data-tab="list">รายการสินค้า (<span id="productCountTab">0</span>)</button>
+      </div>
+
+      <!-- Add product tab -->
+      <div id="tabAdd">
+        <div class="field">
+          <label>ชื่อสินค้า *</label>
+          <input type="text" id="pName" placeholder="เช่น Lin Sleeveless Top" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>ราคา (฿) *</label>
+            <input type="number" id="pPrice" placeholder="590" min="0" />
+          </div>
+          <div class="field">
+            <label>ราคาเดิม (ถ้ามี)</label>
+            <input type="number" id="pOrigPrice" placeholder="0" min="0" />
+          </div>
+        </div>
+        <div class="field">
+          <label>หมวดหมู่</label>
+          <select id="pCategory">
+            <option value="Tops">Tops</option>
+            <option value="Pants">Pants</option>
+            <option value="Skirts">Skirts</option>
+            <option value="Denim">Denim</option>
+            <option value="Shorts">Shorts</option>
+            <option value="Sets">Sets</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="pDesc" placeholder="รายละเอียดสินค้า เช่น วัสดุ ทรง สี ไซส์ที่มี..."></textarea>
+        </div>
+        <div class="field">
+          <label>Badge</label>
+          <select id="pBadge">
+            <option value="">ไม่มี</option>
+            <option value="new">New</option>
+            <option value="sale">Sale</option>
+            <option value="best">Bestseller</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>URL รูปภาพ (ถ้าไม่ใส่จะใช้รูป placeholder)</label>
+          <input type="text" id="pImage" placeholder="https://... หรือ design/assets/products/..." />
+        </div>
+        <div class="field">
+          <label>สี (hex คั่นด้วยจุลภาค)</label>
+          <input type="text" id="pColors" placeholder="#ffffff, #1a1418, #c9a896" />
+        </div>
+        <div class="field">
+          <label>ไซส์ (คั่นด้วยจุลภาค)</label>
+          <input type="text" id="pSizes" placeholder="XS, S, M, L, XL หรือ Free Size" />
+        </div>
+        <button class="btn-save" id="saveProduct">+ เพิ่มสินค้า</button>
+      </div>
+
+      <!-- List tab -->
+      <div id="tabList" style="display:none">
+        <div class="product-list-admin" id="adminProductList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VARIANT PICKER SHEET -->
+<div class="var-overlay" id="varOverlay">
+  <div class="var-sheet" id="varSheet">
+    <div class="var-sheet-head">
+      <div>
+        <h4 id="varName"></h4>
+        <div class="price" id="varPrice"></div>
+      </div>
+      <button class="var-close" id="varClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div id="varColorSection" style="display:none">
+      <div class="var-label">สี &nbsp;<span id="varColorLabel"></span></div>
+      <div class="swatch-row" id="varSwatches"></div>
+    </div>
+    <div id="varSizeSection" style="display:none">
+      <div class="var-label">ไซส์ &nbsp;<span id="varSizeLabel"></span></div>
+      <div class="size-row" id="varSizes"></div>
+    </div>
+    <button class="var-confirm" id="varConfirm">เพิ่มลงตะกร้า</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ===== SUPABASE CONFIG =====
+// ตั้งค่า credentials จาก Supabase project ของคุณ
+// Project Settings → API → Project URL & anon key
+const SUPABASE_URL  = 'https://vrcuhdzikukgbyyxsqbq.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyY3VoZHppa3VrZ2J5eXhzcWJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NzY5OTYsImV4cCI6MjA5MDI1Mjk5Nn0.t_3ydQQrBMBMSfIcIVVaLcKjUzplDO1934msZb9bvz4';
+
+const useSupabase = SUPABASE_URL && SUPABASE_ANON;
+const db = useSupabase ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON) : null;
+
+// ===== DEFAULT SEED (fallback เมื่อยังไม่มี Supabase) =====
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: 'Lin Boatneck Tank', price: 590, orig_price: 0, category: 'Tops', description: 'เสื้อคอเรือผ้าลินิน ทรงหลวมนิดๆ ใส่สบาย ระบายอากาศดี มีให้เลือก 4 สี', badge: 'new', img: 'design/assets/products/tank-pants-3.png', alt_img: 'design/assets/products/tank-pants-6.png', swatches: ['#ffffff','#1a1418','#c9a896','#7a8a78'], sizes: ['XS','S','M','L','XL'] },
+  { id: 2, name: 'Saba Wide-Leg Trousers', price: 1032, orig_price: 1290, category: 'Pants', description: 'กางเกงขาบานทรงเรียบหรู ผ้าวิสโคสนุ่มลื่น ไม่เป็นขน มีให้เลือก 3 สี', badge: 'sale', img: 'design/assets/products/wide-pants-2.jpg', alt_img: 'design/assets/products/wide-pants-4.jpg', swatches: ['#8b8a6f','#e8d5c4','#3a3635'], sizes: ['XS','S','M','L'] },
+  { id: 3, name: 'Malee A-Line Mini Skirt', price: 690, orig_price: 0, category: 'Skirts', description: 'กระโปรงสั้นทรง A-Line คลาสสิก ผ้า Tencel นุ่มมาก มีซิปซ่อนด้านหลัง', badge: '', img: 'design/assets/products/mini-skirt-3.jpg', alt_img: 'design/assets/products/mini-skirt-2.jpg', swatches: ['#1a1418','#ffffff','#5a5a5a'], sizes: ['XS','S','M','L'] },
+  { id: 4, name: 'Daisy Heart Wide Jeans', price: 1490, orig_price: 0, category: 'Denim', description: 'ยีนส์ขาบานทรงสูง ปักลายหัวใจด้านหน้า ผ้าเดนิมหนา ไม่ยืด ดีไซน์ exclusive', badge: 'new', img: 'design/assets/products/heart-jeans.jpg', alt_img: '', swatches: ['#3a4d6b','#5e7299'], sizes: ['25','26','27','28','29','30'] },
+  { id: 5, name: 'Ploy Cap-Sleeve Tee', price: 490, orig_price: 0, category: 'Tops', description: 'เสื้อแขนตุ๊กตาผ้าคอตตอนออร์แกนิก ทรงหลวม ใส่ง่าย มีให้เลือกถึง 5 สี', badge: '', img: 'design/assets/products/cap-tee-3.jpg', alt_img: 'design/assets/products/cap-tee-1.jpg', swatches: ['#fefcf5','#f5e8d8','#bfa792','#1a1418','#cf3f7a'], sizes: ['XS','S','M','L','XL'] },
+  { id: 6, name: 'Nara Cargo Mini Skirt', price: 790, orig_price: 0, category: 'Skirts', description: 'กระโปรงสั้น cargo style มีกระเป๋าข้างสองใบ ผ้าทวิลหนานุ่ม ทรงตรง', badge: 'best', img: 'design/assets/products/cargo-skirt.jpg', alt_img: '', swatches: ['#3a4d6b','#5b3a2e','#e8d5d0'], sizes: ['XS','S','M','L'] },
+  { id: 7, name: 'Anya Bias Mini Skirt', price: 690, orig_price: 0, category: 'Skirts', description: 'กระโปรงสั้น bias cut ตัดเฉียง ทรงไหลสวย ผ้าซาตินเนื้อดี มีขาวและดำ', badge: '', img: 'design/assets/products/white-skirt-1.png', alt_img: 'design/assets/products/white-skirt-3.png', swatches: ['#ffffff','#1a1418'], sizes: ['XS','S','M','L'] },
+  { id: 8, name: 'Mali Tailored Trousers', price: 1190, orig_price: 0, category: 'Pants', description: 'กางเกงสแลคตัดเย็บอย่างดี ทรง straight leg ผ้าลินินผสม มี 3 สีคลาสสิก', badge: 'new', img: 'design/assets/products/striped-pants-trio.jpg', alt_img: '', swatches: ['#5b3a2e','#1f2c4a','#f5efe4'], sizes: ['XS','S','M','L'] },
+];
+
+// ===== STATE =====
+let products = [];
+let cart = loadCart();
+migrateCart();
+
+// normalize Supabase row → local shape
+function normalize(row) {
+  return { id: row.id, name: row.name, price: row.price, orig_price: row.orig_price || 0, category: row.category || '', description: row.description || '', badge: row.badge || '', img: row.img || '', alt_img: row.alt_img || '', swatches: row.swatches || [], sizes: row.sizes || [] };
+}
+
+// ===== DB: FETCH PRODUCTS =====
+async function fetchProducts() {
+  if (!useSupabase) {
+    products = DEFAULT_PRODUCTS;
+    renderProducts();
+    return;
+  }
+  const { data, error } = await db.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
+  if (error) { console.error('Supabase fetch error:', error); products = DEFAULT_PRODUCTS; }
+  else { products = (data || []).map(normalize); }
+  renderProducts();
+  renderAdminList();
+}
+
+// ===== DB: INSERT PRODUCT =====
+async function dbInsert(payload) {
+  if (!useSupabase) {
+    const p = { ...payload, id: Date.now() };
+    products.unshift(p);
+    renderProducts(); renderAdminList();
+    return p;
+  }
+  const { data, error } = await db.from('products').insert([payload]).select().single();
+  if (error) { console.error('Insert error:', error); showToast('เกิดข้อผิดพลาด: ' + error.message); return null; }
+  products.unshift(normalize(data));
+  renderProducts(); renderAdminList();
+  return data;
+}
+
+// ===== DB: DELETE PRODUCT =====
+async function dbDelete(id) {
+  if (!useSupabase) {
+    products = products.filter(p => p.id !== id);
+    renderProducts(); renderAdminList();
+    return;
+  }
+  const { error } = await db.from('products').delete().eq('id', id);
+  if (error) { console.error('Delete error:', error); showToast('ลบไม่สำเร็จ: ' + error.message); return; }
+  products = products.filter(p => p.id !== id);
+  renderProducts(); renderAdminList();
+}
+
+function loadCart() {
+  try { const s = localStorage.getItem('busaba_cart'); return s ? JSON.parse(s) : []; } catch { return []; }
+}
+function saveCart() { localStorage.setItem('busaba_cart', JSON.stringify(cart)); }
+
+// ===== CART LOGIC =====
+// ===== VARIANT PICKER =====
+let _varProductId = null;
+let _varColor = null;
+let _varSize = null;
+
+function cartKey(id, color, size) { return id + '|' + (color||'') + '|' + (size||''); }
+
+function openVarPicker(productId) {
+  const p = products.find(x => x.id === productId);
+  if (!p) return;
+  const hasColors = p.swatches && p.swatches.length > 1;
+  const hasSizes = p.sizes && p.sizes.length > 0;
+
+  // No variants → add directly
+  if (!hasColors && !hasSizes) {
+    pushToCart(productId, null, null);
+    return;
+  }
+
+  _varProductId = productId;
+  _varColor = hasColors ? null : null;
+  _varSize = hasSizes ? null : null;
+
+  document.getElementById('varName').textContent = p.name;
+  const origP = p.orig_price || 0;
+  document.getElementById('varPrice').textContent = origP > 0
+    ? '฿' + origP.toLocaleString() + ' → ฿' + p.price.toLocaleString()
+    : '฿' + p.price.toLocaleString();
+
+  // Colors
+  const colorSec = document.getElementById('varColorSection');
+  if (hasColors) {
+    colorSec.style.display = 'block';
+    document.getElementById('varColorLabel').textContent = '';
+    document.getElementById('varSwatches').innerHTML = p.swatches.map((c,i) =>
+      `<button class="swatch-btn${i===0?' active':''}" style="background:${c};border-color:${i===0?'var(--rose)':'transparent'}" data-color="${c}" onclick="pickColor(this,'${c}')" title="${c}"></button>`
+    ).join('');
+    if (p.swatches.length > 0) { _varColor = p.swatches[0]; document.getElementById('varColorLabel').textContent = p.swatches[0]; }
+  } else {
+    colorSec.style.display = 'none';
+  }
+
+  // Sizes
+  const sizeSec = document.getElementById('varSizeSection');
+  if (hasSizes) {
+    sizeSec.style.display = 'block';
+    document.getElementById('varSizeLabel').textContent = '';
+    document.getElementById('varSizes').innerHTML = p.sizes.map(s =>
+      `<button class="size-btn" data-size="${s}" onclick="pickSize(this,'${s}')">${s}</button>`
+    ).join('');
+    _varSize = null;
+  } else {
+    sizeSec.style.display = 'none';
+    _varSize = null;
+  }
+
+  updateVarConfirm();
+  document.getElementById('varOverlay').classList.add('open');
+}
+
+function pickColor(btn, color) {
+  document.querySelectorAll('.swatch-btn').forEach(b => { b.classList.remove('active'); b.style.borderColor = 'transparent'; });
+  btn.classList.add('active'); btn.style.borderColor = 'var(--rose)';
+  _varColor = color;
+  document.getElementById('varColorLabel').textContent = color;
+  updateVarConfirm();
+}
+
+function pickSize(btn, size) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  _varSize = size;
+  document.getElementById('varSizeLabel').textContent = size;
+  updateVarConfirm();
+}
+
+function updateVarConfirm() {
+  const p = products.find(x => x.id === _varProductId);
+  if (!p) return;
+  const needSize = p.sizes && p.sizes.length > 0;
+  const ready = !needSize || _varSize !== null;
+  const btn = document.getElementById('varConfirm');
+  btn.disabled = !ready;
+  btn.textContent = ready ? 'เพิ่มลงตะกร้า' : 'กรุณาเลือกไซส์';
+}
+
+function closeVarPicker() { document.getElementById('varOverlay').classList.remove('open'); }
+
+function pushToCart(productId, color, size) {
+  const p = products.find(x => x.id === productId);
+  if (!p) return;
+  const k = cartKey(productId, color, size);
+  const existing = cart.find(x => x.key === k);
+  if (existing) { existing.qty++; } else { cart.push({ key: k, id: productId, qty: 1, color: color || null, size: size || null }); }
+  saveCart(); renderCart();
+  const varDesc = [color ? '(' + color + ')' : '', size ? 'ไซส์ ' + size : ''].filter(Boolean).join(' ');
+  showToast('เพิ่ม "' + p.name + '"' + (varDesc ? ' ' + varDesc : '') + ' ลงตะกร้าแล้ว');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+
+function addToCart(productId) { openVarPicker(productId); }
+
+function removeFromCart(key) {
+  cart = cart.filter(x => x.key !== key);
+  saveCart(); renderCart();
+}
+
+function updateQty(key, delta) {
+  const item = cart.find(x => x.key === key);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeFromCart(key); return; }
+  saveCart(); renderCart();
+}
+
+function getCartTotal() { return cart.reduce((sum, item) => { const p = products.find(x => x.id === item.id); return sum + (p ? p.price * item.qty : 0); }, 0); }
+function getCartCount() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+// migrate old cart items (id-keyed) to new key format
+function migrateCart() {
+  cart = cart.map(item => {
+    if (!item.key) item.key = cartKey(item.id, item.color || null, item.size || null);
+    return item;
+  });
+}
+
+function renderCart() {
+  const count = getCartCount();
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'grid' : 'none';
+  document.getElementById('cartCountLabel').textContent = count + ' รายการ';
+
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="cart-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><p>ยังไม่มีสินค้าในตะกร้า</p></div>';
+    footer.style.display = 'none';
+    return;
+  }
+
+  body.innerHTML = cart.map(item => {
+    const p = products.find(x => x.id === item.id);
+    if (!p) return '';
+    const k = item.key || cartKey(item.id, item.color, item.size);
+    const esc = k.replace(/'/g, "\\'");
+    const varHtml = (item.color || item.size) ? `<div class="cart-var">
+      ${item.color ? `<span class="cv-dot" style="background:${item.color}"></span>` : ''}
+      ${item.size ? `<span>${item.size}</span>` : ''}
+    </div>` : '';
+    return `<div class="cart-item">
+      <img src="${p.img}" alt="${p.name}" onerror="this.style.background='var(--rose-tint)';this.src=''" />
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        ${varHtml}
+        <div class="cart-item-price">฿${p.price.toLocaleString()}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="updateQty('${esc}', -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty('${esc}', 1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart('${esc}')" aria-label="Remove">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+
+  document.getElementById('cartTotal').textContent = '฿' + getCartTotal().toLocaleString();
+  footer.style.display = 'block';
+}
+
+// ===== PRODUCT GRID =====
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  if (products.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:48px 0;color:var(--ink-soft);font-size:14px">ยังไม่มีสินค้า กดปุ่ม + เพื่อเพิ่มสินค้า</p>';
+    return;
+  }
+  grid.innerHTML = products.map(p => {
+    const badgeHtml = p.badge === 'new' ? '<span class="pb new">New</span>'
+      : p.badge === 'sale' ? '<span class="pb sale">Sale</span>'
+      : p.badge === 'best' ? '<span class="pb">Bestseller</span>' : '';
+    const origP = p.orig_price || p.origPrice || 0;
+    const priceHtml = origP > 0
+      ? `<del>฿${origP.toLocaleString()}</del><ins>฿${p.price.toLocaleString()}</ins>`
+      : `฿${p.price.toLocaleString()}`;
+    const swatchHtml = (p.swatches || []).map(c => `<i style="background:${c}"></i>`).join('');
+    const altImg = p.alt_img || p.altImg || '';
+    const desc = p.description || p.desc || '';
+    return `<div class="product">
+      <div class="product-media">
+        ${badgeHtml ? `<div class="product-badges">${badgeHtml}</div>` : ''}
+        <button class="wishlist" aria-label="Wishlist" onclick="toggleWish(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+        </button>
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.background='var(--rose-tint)'" />
+        ${altImg ? `<img src="${altImg}" class="alt" alt="" />` : ''}
+        <button class="quick-add" onclick="addToCart(${p.id})">+ เพิ่มลงตะกร้า</button>
+      </div>
+      <div class="product-name">${p.name}</div>
+      ${desc ? `<div style="font-size:11px;color:var(--ink-soft);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${desc}</div>` : ''}
+      <div class="product-meta">
+        <div class="product-price">${priceHtml}</div>
+        ${swatchHtml ? `<div class="product-swatches">${swatchHtml}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== ADMIN PRODUCT LIST =====
+function renderAdminList() {
+  document.getElementById('productCountTab').textContent = products.length;
+  const list = document.getElementById('adminProductList');
+  if (products.length === 0) { list.innerHTML = '<p style="color:var(--ink-soft);font-size:13px;text-align:center;padding:24px 0">ยังไม่มีสินค้า</p>'; return; }
+  list.innerHTML = products.map(p => {
+    const origP = p.orig_price || p.origPrice || 0;
+    const desc = p.description || p.desc || '';
+    return `<div class="admin-product-item">
+      <img src="${p.img}" alt="${p.name}" onerror="this.style.background='var(--rose-tint)'" />
+      <div class="info">
+        <div class="name">${p.name}</div>
+        <div class="price">฿${p.price.toLocaleString()}${origP > 0 ? ' (ลดจาก ฿'+origP.toLocaleString()+')' : ''} · ${p.category}</div>
+        ${desc ? `<div style="font-size:11px;color:var(--ink-soft);margin-top:2px">${desc.substring(0,60)}${desc.length>60?'...':''}</div>` : ''}
+      </div>
+      <button class="del-btn" onclick="deleteProduct(${p.id})" aria-label="ลบสินค้า">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function deleteProduct(id) {
+  if (!confirm('ลบสินค้านี้?')) return;
+  cart = cart.filter(c => c.id !== id);
+  saveCart(); renderCart();
+  dbDelete(id);
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ===== WISHLIST =====
+function toggleWish(btn) {
+  const filled = btn.dataset.liked === 'true';
+  btn.dataset.liked = String(!filled);
+  const path = btn.querySelector('path');
+  path.setAttribute('fill', filled ? 'none' : '#c9356f');
+  path.setAttribute('stroke', filled ? 'currentColor' : '#c9356f');
+}
+
+// ===== EVENTS =====
+// Mobile drawer
+document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.add('open'));
+document.getElementById('drawerClose').addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('open'));
+document.getElementById('mobileDrawer').addEventListener('click', e => { if (e.target === document.getElementById('mobileDrawer')) document.getElementById('mobileDrawer').classList.remove('open'); });
+document.querySelectorAll('.mobile-drawer-panel nav a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('open')));
+
+// Variant picker
+document.getElementById('varClose').addEventListener('click', closeVarPicker);
+document.getElementById('varOverlay').addEventListener('click', e => { if (e.target === document.getElementById('varOverlay')) closeVarPicker(); });
+document.getElementById('varConfirm').addEventListener('click', () => {
+  pushToCart(_varProductId, _varColor, _varSize);
+  closeVarPicker();
+});
+
+// Cart drawer
+document.getElementById('cartBtn').addEventListener('click', () => document.getElementById('cartDrawer').classList.add('open'));
+document.getElementById('cartClose').addEventListener('click', () => document.getElementById('cartDrawer').classList.remove('open'));
+document.getElementById('continueShopping').addEventListener('click', () => document.getElementById('cartDrawer').classList.remove('open'));
+document.getElementById('cartDrawer').addEventListener('click', e => { if (e.target === document.getElementById('cartDrawer')) document.getElementById('cartDrawer').classList.remove('open'); });
+
+// Admin modal
+document.getElementById('adminBtn').addEventListener('click', () => { document.getElementById('adminOverlay').classList.add('open'); renderAdminList(); });
+document.getElementById('adminClose').addEventListener('click', () => document.getElementById('adminOverlay').classList.remove('open'));
+document.getElementById('adminOverlay').addEventListener('click', e => { if (e.target === document.getElementById('adminOverlay')) document.getElementById('adminOverlay').classList.remove('open'); });
+
+// Admin tabs
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tabAdd').style.display = tab.dataset.tab === 'add' ? 'block' : 'none';
+    document.getElementById('tabList').style.display = tab.dataset.tab === 'list' ? 'block' : 'none';
+    if (tab.dataset.tab === 'list') renderAdminList();
+  });
+});
+
+// Save product
+document.getElementById('saveProduct').addEventListener('click', async () => {
+  const name = document.getElementById('pName').value.trim();
+  const price = parseInt(document.getElementById('pPrice').value);
+  if (!name || !price) { alert('กรุณาใส่ชื่อสินค้าและราคา'); return; }
+  const btn = document.getElementById('saveProduct');
+  btn.textContent = 'กำลังบันทึก...'; btn.disabled = true;
+  const colorsRaw = document.getElementById('pColors').value.trim();
+  const sizesRaw = document.getElementById('pSizes').value.trim();
+  const swatches = colorsRaw ? colorsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+  const sizes = sizesRaw ? sizesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+  const payload = {
+    name,
+    price,
+    orig_price: parseInt(document.getElementById('pOrigPrice').value) || 0,
+    category: document.getElementById('pCategory').value,
+    description: document.getElementById('pDesc').value.trim(),
+    badge: document.getElementById('pBadge').value,
+    img: document.getElementById('pImage').value.trim() || 'design/assets/products/cap-tee-1.jpg',
+    alt_img: '',
+    swatches,
+    sizes,
+    active: true,
+  };
+  await dbInsert(payload);
+  btn.textContent = '+ เพิ่มสินค้า'; btn.disabled = false;
+  ['pName','pPrice','pOrigPrice','pDesc','pImage','pColors','pSizes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pBadge').value = '';
+  showToast('เพิ่มสินค้า "' + name + '" แล้ว');
+  document.querySelector('[data-tab="list"]').click();
+});
+
+// Filter chips
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+
+// Newsletter
+document.getElementById('newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('newsForm').style.display = 'none';
+  document.getElementById('newsSuccess').style.display = 'block';
+});
+
+// Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('mobileDrawer').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('adminOverlay').classList.remove('open');
+  }
+});
+
+// ===== INIT =====
+// แสดง mode ที่ใช้
+if (!useSupabase) {
+  console.info('BUSABA: running in localStorage mode. Set SUPABASE_URL + SUPABASE_ANON in index.html to enable database.');
+}
+fetchProducts();
+renderCart();
+</script>
+</body>
+</html>
